@@ -1,10 +1,13 @@
-import React,{ useEffect, useState } from "react";
+import React,{ useEffect, useState, useRef } from "react";
 import axios from "axios";
+
 
 
 const ImageSearch = ({setShowimg}) => {
 
     const [search, setSearch] = useState("");
+     const formRef = useRef(null);
+    
 
     useEffect(()=>{
         handleS();
@@ -34,15 +37,25 @@ const ImageSearch = ({setShowimg}) => {
         )
         .catch((err)=> {console.log(err)}
         )
+
+        //for clean searhbar after searching
+          formRef.current.reset(); 
+    
+        
+       
     }
 
 
     return(
         <div>
-            <form onSubmit={handleS}>
+          
+            <form ref={formRef} onSubmit={handleS}>
                 <input onChange={(e)=>setSearch(e.target.value)} type="text" placeholder="Search Images"></input>
                 <button type="submit">Search</button>
             </form>
+
+         
+
         </div>
     )
 }
