@@ -10,7 +10,7 @@ function App() {
   
 
   return (
-    <div>
+    <div className='gallery'>
       <ImageSearch  setShowimg={setShowimg} />
       <ImageGallery showimg={showimg} />
     </div>
